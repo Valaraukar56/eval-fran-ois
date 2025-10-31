@@ -119,15 +119,33 @@
         form {
             display: inline;
         }
+        header{
+            background-color: grey;
+            border: solid red 5px;
+            margin-left:25%;
+            margin-right: 25%;
+            justify-content: center;
+            a:hover h1{
+                color: pink;
+                transition: 0.3s ease
+            }
+            a{
+                text-decoration:none;
+            }
+        }
     </style>
 </head>
 <body>
+<header><a href="{{ route('login') }}"><h1>Se connecter</h1></a>
+</header>
     <div class="container">
         <h1>Articles</h1>
 
+        @role('admin')
         <div class="top-bar">
             <a href="{{ route('articles.create') }}" class="btn">+ Create New Article</a>
         </div>
+        @endrole
 
         @if (Session::get('success'))
             <div class="success-message">
@@ -141,6 +159,7 @@
                     <div class="title">
                         <a href="{{ route('articles.show', $article->id) }}">{{ $article->title }}</a>
                     </div>
+                    @role('admin')
                     <div class="actions">
                         <a href="{{ route('articles.edit', $article->id) }}">Edit</a>
                         <form action="{{ route('articles.destroy', $article->id) }}" method="POST">
@@ -149,10 +168,12 @@
                             <button type="submit" class="delete">Delete</button>
                         </form>
                     </div>
+                    @endrole
                 </li>
             @empty
                 <p>No articles found.</p>
             @endforelse
+		{{$articles->links()}}
         </ul>
     </div>
 </body>
